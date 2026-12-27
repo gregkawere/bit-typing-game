@@ -1,0 +1,7 @@
+name: Idea or lesson suggestion
+description: A new feature, lesson or word
+body:
+  - type: textarea
+    id: idea
+    attributes: { label: Your idea, description: "Who would it help, and how? Lesson text must be your own." }
+    validations: { required: true }

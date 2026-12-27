@@ -1,0 +1,26 @@
+# A tag such as v0.1.0 makes a release with the offline download attached.
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: npm run pack
+      - run: cd release && zip -r bit-typing-game-offline.zip bit-typing-game-offline
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release view "$TAG" || gh release create "$TAG" --verify-tag --title "BIT Typing Game $TAG" --generate-notes
+          gh release upload "$TAG" release/bit-typing-game-offline.zip --clobber

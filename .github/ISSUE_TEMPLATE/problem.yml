@@ -1,0 +1,16 @@
+name: Something is wrong
+description: A bug, or something that is hard to use
+body:
+  - type: markdown
+    attributes: { value: "Issues are public. Please leave out names, ages and schools." }
+  - type: textarea
+    id: what
+    attributes: { label: What happened, description: "What did you do, and what did you expect?" }
+    validations: { required: true }
+  - type: input
+    id: where
+    attributes: { label: Device and browser, placeholder: "Windows 11, Firefox" }
+    validations: { required: true }
+  - type: input
+    id: extra
+    attributes: { label: Keyboard layout or assistive technology, placeholder: "UK keyboard, NVDA" }
