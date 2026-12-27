@@ -1,0 +1,24 @@
+# Tests every change. The website does not depend on this.
+name: Check
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run site
+      - name: The website copy in play/ matches the source
+        run: test -z "$(git status --porcelain play)"
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e

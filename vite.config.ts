@@ -66,11 +66,13 @@ function singleFile(): Plugin {
 }
 
 export default defineConfig(({ mode }) => ({
+  root: 'src',
+  publicDir: '../public',
   base: './',
   plugins: [mode === 'preview' ? singleFile() : offline()],
   oxc: { jsx: { runtime: 'automatic', importSource: 'preact' } },
   build: mode === 'preview'
-    ? { outDir: 'dist-preview', assetsInlineLimit: 1e8, copyPublicDir: false, target: 'es2022', modulePreload: false }
-    : { target: 'es2022', assetsInlineLimit: 0, modulePreload: false },
-  test: { include: ['tests/unit/**/*.test.ts'] },
+    ? { outDir: '../dist-preview', emptyOutDir: true, assetsInlineLimit: 1e8, copyPublicDir: false, target: 'es2022', modulePreload: false }
+    : { outDir: '../dist', emptyOutDir: true, target: 'es2022', assetsInlineLimit: 0, modulePreload: false },
+  test: { root: '.', include: ['tests/unit/**/*.test.ts'] },
 }));

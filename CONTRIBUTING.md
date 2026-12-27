@@ -9,7 +9,8 @@ You do not have to write code. Bug reports, lesson ideas, content reviews and ac
 3. Make a branch: `git switch -c short-name`.
 4. Run `npm run dev` and open the address it shows. Changes appear as you save.
 5. Run `npm run check`. It runs the lint, tests and build, as GitHub does.
-6. Commit, push, and open a pull request.
+6. If you changed the game, run `npm run site` so that `play/` matches.
+7. Commit, push, and open a pull request.
 
 ## Common changes
 

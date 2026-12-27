@@ -2,7 +2,7 @@
 
 A free typing game that teaches a US English QWERTY keyboard, from finding F and J to full pages. No accounts, ads or tracking, and it works offline after the first visit.
 
-### [Play it now](https://gregkawere.github.io/bit-typing-game/)
+### [Play it now](https://gregkawere.github.io/bit-typing-game/play/)
 
 ![The welcome screen: a keyboard with flowers growing from its keys](docs/images/welcome.png)
 
@@ -46,13 +46,16 @@ Open the address it shows. Other commands:
 | `npm run serve` | Opens `dist/` at http://localhost:4173, with offline support |
 | `npm run test:e2e` | Browser tests on `dist/`. Run `npx playwright install chromium` once first. |
 | `npm run check` | All of the above checks |
+| `npm run site` | Builds the game into `play/`, which the website serves |
 | `npm run pack` | Makes the offline download in `release/` |
 
 To help, read [Contributing](CONTRIBUTING.md). It shows which file to edit for lessons, words, text and colours.
 
-## Host your own copy
+## The website
 
-Fork this repository. In your fork, turn on workflows in the **Actions** tab, set **Settings > Pages > Source** to **GitHub Actions**, then run **Check and publish** from the Actions tab. Any other static host with HTTPS works too: upload everything in `dist/`. Subfolders are fine.
+GitHub Pages serves this repository as it is, and the finished game is in `play/`. To update the website, run `npm run site`, then commit and push. The site changes a minute or two later.
+
+**Host your own copy:** fork this repository. In your fork, go to **Settings > Pages**, choose **Deploy from a branch**, then `main` and `/ (root)`. Any other static host with HTTPS works too: upload everything in `play/`. Subfolders are fine.
 
 **Updates.** Each build has its own cache, named from the content of its files. A new version downloads in full before it is offered. If any file fails, the version you have keeps working. Players see "A new version is ready" only outside an exercise, and choose when to switch.
 

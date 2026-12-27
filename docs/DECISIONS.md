@@ -18,7 +18,7 @@ Made while building version 0.1.0. The repository owner can change any of them.
 | 12 | F and J are taught in stage 0, then used again in stage 1 | The specification uses them in both. Stage 0 is the explicit demonstration. |
 | 13 | Escape is the only shortcut | Single-letter shortcuts would clash with typing and with speech input. |
 | 14 | MIT License for code, lessons, text and artwork | Chosen by the owner on 27 December 2026. Fonts keep their own license, the SIL Open Font License. |
-| 15 | Hosted on GitHub Pages, built by GitHub Actions | Free for public repositories, uses HTTPS, and needs no server. |
+| 15 | Hosted on GitHub Pages from the `main` branch, with the built game kept in `play/` | The owner's choice. It needs no server and no publishing workflow. The cost is running `npm run site` before pushing a change. |
 
 ## Tunable values
 
